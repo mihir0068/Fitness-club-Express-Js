@@ -3,7 +3,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 import {
     gymRoutes,
-    authRoutes,
+    authRoutes, 
     memberRoutes,
     dashboardRoutes,
     expenseRoutes,
