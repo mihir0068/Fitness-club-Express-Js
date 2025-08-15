@@ -5,7 +5,7 @@ import authRoutes from "./auth.routes.js";
 import gymRoutes from "./gym.routes.js";
 import expenseRoutes from "./expense.routes.js";
 
-export {
+export { 
     gymRoutes,
     authRoutes,
     memberRoutes,
