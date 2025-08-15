@@ -1,0 +1,160 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Users {
+  id                    Int                      @unique @default(autoincrement())
+  updatedAt             DateTime                 @updatedAt
+  createdAt             DateTime                 @default(now())
+  firstName             String
+  lastName              String
+  email                 String
+  mobileNo              String
+  password              String
+  pin                   String?
+  gyms                  Gym[]
+  paymentReceiedSummary PaymentReceivedSummary[]
+  sessions              Sessions[]
+}
+
+model Otp {
+  id        Int      @unique @default(autoincrement())
+  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+  mobileNo  String
+  otp       String
+  noOfTry   Int
+}
+
+model Sessions {
+  id        Int      @unique @default(autoincrement())
+  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+  token     String
+  userId    Int
+  users     Users    @relation(fields: [userId], references: [id])
+}
+
+model Gym {
+  id          Int               @id @unique @default(autoincrement())
+  updatedAt   DateTime          @updatedAt
+  createdAt   DateTime          @default(now())
+  name        String
+  location    String
+  userId      Int
+  
+  expenses    GeneralExpenses[]
+  users       Users             @relation(fields: [userId], references: [id])
+  members     Member[]
+  memberPlans MemberPlans[]
+  plans       Plan[]
+}
+
+model Plan {
+  id          Int           @id @unique @default(autoincrement())
+  updatedAt   DateTime      @updatedAt
+  createdAt   DateTime      @default(now())
+  name        String
+  price       Float
+  duration    Int
+  validFrom   DateTime
+  validTill   DateTime
+  gymId       Int
+  members     Member[]
+  memberPlans MemberPlans[]
+  gym         Gym           @relation(fields: [gymId], references: [id])
+}
+
+model Member {
+  id          Int           @id @unique @default(autoincrement())
+  updatedAt   DateTime      @updatedAt
+  createdAt   DateTime      @default(now())
+  firstName   String
+  lastName    String
+  email       String        @unique
+  mobileNo    String        @unique
+  isDeleted   Boolean
+  joinDate    DateTime      @default(now())
+  dateOfbirth DateTime
+  status      String
+  planId      Int
+  gymId       Int
+  gym         Gym           @relation(fields: [gymId], references: [id])
+  plan        Plan          @relation(fields: [planId], references: [id])
+  memberPlans MemberPlans[]
+}
+
+model MemberPlans {
+  id             Int              @id @unique @default(autoincrement())
+  updatedAt      DateTime         @updatedAt
+  createdAt      DateTime         @default(now())
+  startDate      DateTime
+  endDate        DateTime
+  planStatus     String
+  memberId       Int
+  gymId          Int
+  planId         Int
+  gym            Gym              @relation(fields: [gymId], references: [id])
+  member         Member           @relation(fields: [memberId], references: [id])
+  plan           Plan             @relation(fields: [planId], references: [id])
+  paymentDetails PaymentDetails[]
+}
+
+model PaymentDetails {
+  id                    Int                      @unique @default(autoincrement())
+  updatedAt             DateTime                 @updatedAt
+  createdAt             DateTime                 @default(now())
+  amountPaid            Float
+  originalAmount        Float
+  discountAmount        Float
+  discountPercentage    Int
+  finalAmount           Float
+  paymentStatus         String
+  pendingAmount         Float
+  memberPlanId          Int
+  memberPlans           MemberPlans              @relation(fields: [memberPlanId], references: [id])
+  paymentReceiedSummary PaymentReceivedSummary[]
+}
+
+model PaymentReceivedSummary {
+  id                  Int            @unique @default(autoincrement())
+  updatedAt           DateTime       @updatedAt
+  createdAt           DateTime       @default(now())
+  nextPaymentDate     DateTime?
+  paymentMethod       String
+  receivedAmount      Float
+  receivedDate        DateTime
+  paymentDetailId     Int
+  paymentReceivedById Int
+
+  paymentDetail       PaymentDetails @relation(fields: [paymentDetailId], references: [id])
+  user                Users          @relation(fields: [paymentReceivedById], references: [id])
+}
+
+model GeneralExpenses {
+  id            Int         @unique @default(autoincrement())
+  updatedAt     DateTime    @updatedAt
+  createdAt     DateTime    @default(now())
+  expenseAmount Float
+  expenseDesc   String
+  expenseDate   DateTime
+  gymId         Int
+  expenseType   ExpenseType
+  gym           Gym         @relation(fields: [gymId], references: [id])
+}
+
+enum ExpenseType {
+  SALARY
+  MAINTENANCE
+  RENT
+  UTILITIES
+  EQUIPMENT
+  MARKETING
+  MISC
+}

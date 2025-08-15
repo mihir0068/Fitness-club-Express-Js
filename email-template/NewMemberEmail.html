@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome to Fitness Club</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f6f6f6;
+            padding: 20px;
+        }
+
+        .container {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        .plan-info {
+            background: #f1f1f1;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .footer {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #7f8c8d;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Welcome, {{firstName}} {{lastName}}! 🎉</h1>
+        <p>We’re excited to have you at <strong>Fitness Club</strong>! Here are your plan details:</p>
+
+        <div class="plan-info">
+            <p><strong>Plan:</strong> {{planName}}</p>
+            <p><strong>Start Date:</strong> {{startDate}}</p>
+            <p><strong>End Date:</strong> {{endDate}}</p>
+        </div>
+
+        <p>We wish you the best on your fitness journey. Let’s make it amazing together!</p>
+
+        <div class="footer">
+            <p>Fitness Club &copy; 2025 | This is an automated email, please do not reply.</p>
+        </div>
+    </div>
+</body>
+
+</html>
